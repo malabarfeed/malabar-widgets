@@ -275,7 +275,7 @@ btn.disabled = true; btn.textContent = 'Sending…';
 var ref = 'W' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 var items = CART.map(function(i) { return { n: i.n, p: i.p, q: i.q }; });
 var jobs = [];
-if (USE_SHEET) jobs.push(fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ref: ref, name: v('name'), email: v('email'), phone: v('phone'), pickup: v('pickup'), notes: v('notes'), items: items, botcheck: '' }) })
+if (USE_SHEET) jobs.push(fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ref: ref, name: v('name'), email: v('email'), phone: v('phone'), pickup: v('pickup'), notes: v('notes'), items: items, fee: cFeeC() / 100, tax: cTaxC() / 100, botcheck: '' }) })
 .then(function(r) { return r.json(); }).then(function(j) { return { ok: !!(j && j.ok), id: j && j.id }; }).catch(function() { return { ok: false }; }));
 if (USE_MAIL) jobs.push(fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: ORDER_KEY, subject: 'New pickup order request — ' + v('name') + ' (' + money(cTotal()) + ')', from_name: 'Malabar Feed website', name: v('name'), email: v('email'), phone: v('phone'), message: msg + '\n\nRef: ' + ref }) })
 .then(function(r) { return r.json(); }).then(function(j) { return { ok: !!(j && j.success) }; }).catch(function() { return { ok: false }; }));
