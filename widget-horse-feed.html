@@ -37,6 +37,25 @@
   <button type="button" id="mff-ob" class="mff-ob">&#128722; Your order list <b id="mff-obn">0</b></button>
   </div>
   <div id="mff-op" class="mff-op"></div>
+  <style id="mff-tiles-v2">
+#mff-search-widget .mff-brand-label{font-size:18px;margin:8px 0 12px 2px}
+#mff-search-widget .mff-search-filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+#mff-search-widget .mff-brand{background:#fff;border:1px solid #E2DAC4;border-top:4px solid #C9A45C;border-radius:14px;box-shadow:0 1px 4px rgba(31,58,84,.08);min-height:112px}
+#mff-search-widget .mff-brand:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(31,58,84,.16);border-color:#E2DAC4;border-top-color:#C9A45C}
+#mff-search-widget .mff-brand-logo{height:78px;padding:8px 14px;background:#fff;border-bottom:0}
+#mff-search-widget .mff-navy .mff-brand-logo,#mff-search-widget .mff-navy .mff-brand-logo[style]{background:#fff;border-bottom:0;padding:10px 14px;height:auto;flex:1;min-height:70px}
+#mff-search-widget .mff-brand-word,#mff-search-widget .mff-navy .mff-brand-word{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;line-height:1.2;letter-spacing:0;color:#1F3A54;text-align:center}
+#mff-search-widget .mff-brand-name,#mff-search-widget .mff-navy .mff-brand-name{background:#fff;min-height:0;flex:0 0 auto;padding:0 8px 12px}
+#mff-search-widget .mff-brand-name{font-size:13px}
+#mff-search-widget .mff-brand-name span{display:inline-block;margin:0 auto;background:#F1EBDA;color:#4f5f3f;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px}
+#mff-search-widget .mff-brand.mff-active{background:#1F3A54;border-color:#1F3A54;border-top-color:#C9A45C;box-shadow:0 0 0 2px #C9A45C,0 8px 16px rgba(31,58,84,.28)}
+#mff-search-widget .mff-brand.mff-active .mff-brand-logo:not([style]),#mff-search-widget .mff-navy .mff-brand.mff-active .mff-brand-logo{background:#1F3A54}
+#mff-search-widget .mff-brand.mff-active .mff-brand-word{color:#fff}
+#mff-search-widget .mff-brand.mff-active .mff-brand-name,#mff-search-widget .mff-navy .mff-brand.mff-active .mff-brand-name{background:#1F3A54;color:#fff}
+#mff-search-widget .mff-brand.mff-active .mff-brand-name span{background:#C9A45C;color:#1F3A54}
+#mff-search-widget .mff-brand.mff-active:after,#mff-search-widget .mff-navy .mff-brand.mff-active:after{top:8px;right:8px;width:22px;height:22px;font-size:13px}
+@media (max-width:480px){#mff-search-widget .mff-search-filters{grid-template-columns:repeat(2,1fr);gap:10px}#mff-search-widget .mff-brand-logo{height:70px}#mff-search-widget .mff-brand-word,#mff-search-widget .mff-navy .mff-brand-word{font-size:17px}#mff-search-widget .mff-brand{min-height:104px}}
+</style>
   <div class="mff-brand-label">Shop by brand</div>
 
   <div class="mff-search-filters" id="mff-filters"></div>
