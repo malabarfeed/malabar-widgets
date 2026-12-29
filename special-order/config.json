@@ -1,0 +1,7 @@
+{
+  "truckWeekday": 4,
+  "cutoffWeekday": 2,
+  "cutoffHour": 9,
+  "cutoffMin": 0,
+  "skipTrucks": []
+}
