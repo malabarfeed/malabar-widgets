@@ -152,7 +152,7 @@ OT = OT.filter(function(o) { return ["Birds", "Small Animals & Fish"].indexOf(o.
 function mffB(n) { return n.replace(/\s*\(?\b\d+(\.\d+)?\s?(#|lb|lbs|oz|kg)\)?\s*$/i, ''); }
 var ALL = PRODUCTS.concat(OT);
 function mffO(T) { var seen = {}, r = []; PRODUCTS.forEach(function(p) { seen[mffB(p.n)] = 1; }); OT.forEach(function(o) { if (seen[o.n]) return; if (T.every(function(w) { return mffH(mffW(o), w); })) { seen[o.n] = 1; r.push(o); } }); r.sort(function(a, b) { return (a.n.toLowerCase().indexOf(T[0]) === 0 ? 0 : 1) - (b.n.toLowerCase().indexOf(T[0]) === 0 ? 0 : 1); }); return r; }
-function mffOH(r) { if (!r.length) return ''; var s = r.slice(0, 10); return '<div class="mff-other"><div class="mff-other-h">Also found in other departments</div>' + s.map(function(o) { return '<a class="mff-o" target="_top" href="' + o.u + '#f=' + encodeURIComponent(o.n) + '"><span>' + escapeHtml(o.n) + '</span><em>' + escapeHtml(o.d) + ' &rsaquo;</em></a>'; }).join('') + (r.length > 10 ? '<a class="mff-o mff-o-more" target="_top" href="/#s=' + encodeURIComponent(inputEl.value.trim()) + '"><span>See ' + (r.length - 10) + ' more in the whole store</span><em style="color:#fff">&rsaquo;</em></a>' : '') + '</div>'; }
+function mffOH(r, solo) { if (!r.length) return ''; var s = r.slice(0, 10); return '<div class="mff-other">' + (solo ? '' : '<div class="mff-other-h">Also found in other departments</div>') + s.map(function(o) { return '<a class="mff-o" target="_top" href="' + o.u + '#f=' + encodeURIComponent(o.n) + '"><span>' + escapeHtml(o.n) + '</span><em>' + escapeHtml(o.d) + ' &rsaquo;</em></a>'; }).join('') + (r.length > 10 ? '<a class="mff-o mff-o-more" target="_top" href="/#s=' + encodeURIComponent(inputEl.value.trim()) + '"><span>See ' + (r.length - 10) + ' more in the whole store</span><em style="color:#fff">&rsaquo;</em></a>' : '') + '</div>'; }
 var SW = {feed:1,food:1,for:1,the:1,and:1,of:1,a:1,bag:1,bags:1,any:1,i:1,need:1,want:1}, SY = {cow:'cattle',cows:'cattle',calf:'cattle',calves:'cattle',hog:'pig',hogs:'pig',pigs:'pig',piglet:'pig',bunny:'rabbit',bunnies:'rabbit',hamster:'rodent',gerbil:'rodent',mouse:'rodent',rat:'rodent',squirrel:'rodent',budgie:'parakeet',hen:'chicken',hens:'chicken',rooster:'chicken',chickens:'chicken',horses:'horse',pony:'horse',ducks:'duck',turkeys:'turkey',goats:'goat',lambs:'sheep',dogs:'dog',cats:'cat',puppies:'puppy',kittens:'kitten',shaving:'shavings'}, WD = null;
 function mffW(p) { return (p.n + ' ' + (p.b || '')).toLowerCase().split(/[^a-z0-9#]+/); }
 function mffH(ws, w) { var a = SY[w] || w; return ws.some(function(x) { return x.indexOf(a) === 0 || (a.length > 3 && x.indexOf(a.replace(/s$/, '')) === 0); }); }
@@ -174,17 +174,18 @@ m = m.filter(function(p, i) { return m.findIndex(function(x) { return x.n === p.
 m.sort(function(a, b) { return parseFloat(a.p) - parseFloat(b.p); });
 shownList = m.slice(0, 60);
 var om = (activeBrand === 'All' && q !== '') ? mffO(T) : [];
+var solo = !m.length && om.length > 0;
 if (!placePop()) return;
 var title = activeBrand === 'All' ? (q === '' ? 'All products' : 'Search results in ' + DEPT) : escapeHtml(mffAbLabel());
-var h = '<div class="mff-pop-head"><span><strong>' + title + '</strong> &middot; ' + m.length + (m.length === 1 ? ' product' : ' products') + '</span>' + (activeBrand === 'All' && q !== '' ? '' : '<button class="mff-pop-x">Close &#10005;</button>') + '</div>';
+var h = solo ? '<div class="mff-pop-head"><span><strong>Found in another department</strong></span></div>' : '<div class="mff-pop-head"><span><strong>' + title + '</strong> &middot; ' + m.length + (m.length === 1 ? ' product' : ' products') + '</span>' + (activeBrand === 'All' && q !== '' ? '' : '<button class="mff-pop-x">Close &#10005;</button>') + '</div>';
 if (!m.length) {
-h += om.length ? '<div class="mff-empty">Nothing in ' + DEPT + ' matches, but we found these in other departments:</div>' : '<div class="mff-empty">Nothing here matches. <a target="_top" href="/#s='+encodeURIComponent(q)+'">Search the whole store</a></div>';
+h += om.length ? '' : '<div class="mff-empty">Nothing here matches. <a target="_top" href="/#s='+encodeURIComponent(q)+'">Search the whole store</a></div>';
 } else {
 h += '<div class="mff-trackwrap"><button class="mff-arr mff-l" aria-label="Previous">&#8249;</button><div class="mff-track">' + shownList.map(function(p, i) {
 return '<div class="mff-card" data-i="' + i + '" style="animation-delay:' + Math.min(i, 8) * 45 + 'ms">' + thumbHtml(p.n) + '<div class="mff-card-name">' + escapeHtml(p.n) + '</div><div class="mff-card-price mff-pr"><span>$' + escapeHtml(p.p) + '</span>' + mffQa(p) + '</div></div>';
 }).join('') + '</div><button class="mff-arr mff-r" aria-label="Next">&#8250;</button></div><div class="mff-tip">&#8596; Swipe or use the arrows &middot; tap a product for ingredients &amp; feeding info</div><div class="mff-detailslot"></div>';
 }
-h += mffOH(om);
+h += mffOH(om, solo);
 var open = !!popEl.parentNode && popEl.classList.contains('mff-in');
 if (!anim && open && popEl.__h === h) return;
 popEl.__h = h;
