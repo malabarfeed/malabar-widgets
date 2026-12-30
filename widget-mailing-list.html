@@ -1,29 +1,36 @@
-<!-- Malabar Feed and Farm: "Join our mailing list" section (links to the Square signup page: email + phone) -->
+<!-- Malabar Feed and Farm: two ways to connect (Facebook page + mailing list signup on Square: email + phone) -->
 <div id="mff-ml">
   <style>
-    #mff-ml{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;max-width:1100px;margin:0 auto;padding:8px 0;box-sizing:border-box}
+    #mff-ml{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;max-width:900px;margin:0 auto;padding:8px 0;box-sizing:border-box}
     #mff-ml *{box-sizing:border-box}
-    #mff-ml .mff-ml-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 30px 26px;border-radius:14px;background:linear-gradient(135deg,#1F3A54 0%,#2c4b76 100%);box-shadow:0 4px 14px rgba(31,58,84,.25)}
+    #mff-ml .mff-ml-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    #mff-ml .mff-ml-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 22px 24px;border-radius:14px;background:linear-gradient(135deg,#1F3A54 0%,#2c4b76 100%);box-shadow:0 4px 14px rgba(31,58,84,.25)}
     #mff-ml .mff-ml-card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#C9A45C}
-    #mff-ml .mff-ml-text{min-width:0;flex:1 1 auto}
-    #mff-ml .mff-ml-title{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:700;line-height:1.2;color:#fff;margin:0 0 8px;letter-spacing:.3px}
-    #mff-ml .mff-ml-sub{font-size:14.5px;line-height:1.5;color:#D9E2EC;margin:0}
-    #mff-ml .mff-ml-note{font-size:12px;line-height:1.4;color:#B9C8D8;margin:10px 0 0}
-    #mff-ml .mff-ml-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;background:#C9A45C;color:#1F3A54;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .15s,transform .15s}
+    #mff-ml .mff-ml-ic{width:44px;height:44px;flex:0 0 auto}
+    #mff-ml .mff-ml-title{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;line-height:1.2;color:#fff;margin:0;letter-spacing:.3px}
+    #mff-ml .mff-ml-sub{font-size:14.5px;line-height:1.5;color:#D9E2EC;margin:0;flex:1 1 auto}
+    #mff-ml .mff-ml-note{font-size:12px;line-height:1.4;color:#5B6B7B;text-align:center;margin:12px 0 0}
+    #mff-ml .mff-ml-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;background:#C9A45C;color:#1F3A54;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .15s,transform .15s}
     #mff-ml .mff-ml-btn:hover{background:#D8B66F;transform:translateY(-1px)}
     #mff-ml .mff-ml-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
     @media (max-width:640px){
-      #mff-ml .mff-ml-card{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px 22px;text-align:center}
-      #mff-ml .mff-ml-title{font-size:23px}
+      #mff-ml .mff-ml-grid{grid-template-columns:1fr}
       #mff-ml .mff-ml-btn{width:100%}
     }
   </style>
-  <div class="mff-ml-card">
-    <div class="mff-ml-text">
-      <h2 class="mff-ml-title">Join Our Mailing List</h2>
-      <p class="mff-ml-sub">Get offers and updates from Malabar Feed &amp; Farm by text and email. It takes about a minute: just your email and phone number.</p>
-      <p class="mff-ml-note">Message and data rates may apply. Text STOP any time to unsubscribe.</p>
+  <div class="mff-ml-grid">
+    <div class="mff-ml-card">
+      <svg class="mff-ml-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><path fill="#1F3A54" d="M26.6 37V25.5h3.9l.6-4.5h-4.5v-2.9c0-1.3.4-2.2 2.2-2.2h2.4v-4c-.4-.1-1.8-.2-3.5-.2-3.4 0-5.8 2.1-5.8 5.9V21h-3.9v4.5h3.9V37z"/></svg>
+      <h2 class="mff-ml-title">Follow Us on Facebook</h2>
+      <p class="mff-ml-sub">See store news, sales and updates from Malabar Feed &amp; Farm.</p>
+      <a class="mff-ml-btn" href="https://www.facebook.com/MalabarFeed" target="_blank" rel="noopener">Visit Our Facebook Page &#8250;</a>
     </div>
-    <a class="mff-ml-btn" href="https://squareup.com/customer-programs/enroll/R787SS3CaK92?utm_medium=copied-link&amp;utm_source=online" target="_blank" rel="noopener">Sign Up for Alerts &#8250;</a>
+    <div class="mff-ml-card">
+      <svg class="mff-ml-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><rect x="12" y="16" width="24" height="17" rx="2.5" fill="none" stroke="#1F3A54" stroke-width="2.4"/><path d="M13 18l11 8.5L35 18" fill="none" stroke="#1F3A54" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <h2 class="mff-ml-title">Join Our Mailing List</h2>
+      <p class="mff-ml-sub">Get offers and updates by text and email. It takes about a minute: just your email and phone number.</p>
+      <a class="mff-ml-btn" href="https://squareup.com/customer-programs/enroll/R787SS3CaK92?utm_medium=copied-link&amp;utm_source=online" target="_blank" rel="noopener">Sign Up for Alerts &#8250;</a>
+    </div>
   </div>
+  <p class="mff-ml-note">Mailing list: message and data rates may apply. Text STOP any time to unsubscribe.</p>
 </div>
