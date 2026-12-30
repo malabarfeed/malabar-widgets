@@ -92,7 +92,7 @@ var activeBrand = 'All', allOpen = false;
 var openIndex = null;
 var filtersEl = document.getElementById('mff-filters');
 var inputEl = document.getElementById('mff-input');
-var BRAND_LOGOS = {"Badlands Ranch": "logo-badlands-ranch.png", "Diamond Naturals": "logo-diamond-naturals.png", "Dr. Marty": "logo-dr-marty.png", "Earthborn Holistic": "logo-earthborn-holistic.png", "Purina Exclusive": "logo-purina-exclusive.png", "SportMix": "logo-sportmix.png", "Taste of the Wild": "logo-taste-of-the-wild.png", "Valu Pak": "logo-valu-pak.png"};
+var BRAND_LOGOS = {"Purina": "https://malabarfeed.github.io/malabar-widgets/home-tiles/logo-purina.png?v=1", "Badlands Ranch": "logo-badlands-ranch.png", "Diamond Naturals": "logo-diamond-naturals.png", "Dr. Marty": "logo-dr-marty.png", "Earthborn Holistic": "logo-earthborn-holistic.png", "Purina Exclusive": "logo-purina-exclusive.png", "SportMix": "logo-sportmix.png", "Taste of the Wild": "logo-taste-of-the-wild.png", "Valu Pak": "logo-valu-pak.png"};
 var BRAND_BG = {"Badlands Ranch": "#ffffff", "Diamond Naturals": "#000000", "Dr. Marty": "#ffffff", "Earthborn Holistic": "#eae4d8", "Purina Exclusive": "#000000", "SportMix": "#ee1b2e", "Taste of the Wild": "#ffffff", "Valu Pak": "#ffffff"};
 var LOGO_BASE = 'https://img1.wsimg.com/isteam/ip/abdc1752-9b46-4aae-9a5c-918e694df4f1/';
 var brandCounts = {};
@@ -108,7 +108,7 @@ var logoHtml;
 if (isAll) {
 logoHtml = '<span class=\"mff-brand-word\">Show All</span>';
 } else if (BRAND_LOGOS[label]) {
-logoHtml = '<img src="' + LOGO_BASE + encodeURIComponent(BRAND_LOGOS[label]) + '/:/rs=w:300?v=1" alt="' + escapeHtml(label) + '" data-word="' + escapeHtml(label) + '" onerror="mffLogoFail(this)">';
+logoHtml = '<img src="' + (BRAND_LOGOS[label].indexOf('http') === 0 ? BRAND_LOGOS[label] : LOGO_BASE + encodeURIComponent(BRAND_LOGOS[label]) + '/:/rs=w:300?v=1') + '" alt="' + escapeHtml(label) + '" data-word="' + escapeHtml(label) + '" onerror="mffLogoFail(this)">';
 } else {
 logoHtml = '<span class="mff-brand-word">' + escapeHtml(dl) + '</span>';
 }
