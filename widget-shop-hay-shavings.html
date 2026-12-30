@@ -200,7 +200,7 @@ if (!m.length) {
 h += om.length ? '' : '<div class="mff-empty">Nothing here matches. <a target="_top" href="/#s='+encodeURIComponent(q)+'">Search the whole store</a></div>';
 } else {
 h += '<div class="mff-trackwrap"><button class="mff-arr mff-l" aria-label="Previous">&#8249;</button><div class="mff-track">' + shownList.map(function(p, i) {
-return '<div class="mff-card" data-i="' + i + '" style="animation-delay:' + Math.min(i, 8) * 45 + 'ms">' + thumbHtml(p.n) + '<div class="mff-card-name">' + escapeHtml(p.n) + '</div><div class="mff-card-price mff-pr"><span>' + salePr(p) + '</span>' + mffQa(p) + '</div></div>';
+return '<div class="mff-card" data-i="' + i + '" style="animation-delay:' + Math.min(i, 8) * 45 + 'ms">' + (p.s === 0 ? '' : thumbHtml(p.n)) + '<div class="mff-card-name">' + escapeHtml(p.n) + '</div><div class="mff-card-price mff-pr"><span>' + salePr(p) + '</span>' + mffQa(p) + '</div></div>';
 }).join('') + '</div><button class="mff-arr mff-r" aria-label="Next">&#8250;</button></div><div class="mff-tip">&#8596; Swipe or use the arrows &middot; tap a product for ingredients &amp; feeding info</div><div class="mff-detailslot"></div>';
 }
 h += mffOH(om, solo);
