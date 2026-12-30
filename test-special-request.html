@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>TEST: Special Order Request</title>
+<style>body{margin:0;padding:12px 16px;background:#fff}.tb{background:#fff4c2;border:1px dashed #b88a00;border-radius:8px;padding:8px 12px;font:13px Arial,sans-serif;margin:0 auto 10px;max-width:720px}</style></head><body>
+<div class="tb"><b>TEST PAGE.</b> Orders sent from here are REAL rows in the order sheet and send real alert emails. Use the name TEST. Not linked from the website.</div>
+<!-- Malabar Feed and Farm: Special Order Request page (item request form + the shared order list) -->
+<div id="mff-search-widget">
+  <style> #mff-search-widget { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; max-width: 720px; margin: 0 auto; padding: 8px 0; box-sizing: border-box; } #mff-search-widget * { box-sizing: border-box; } .mff-search-input-wrap { position: relative; margin-bottom: 14px; } .mff-search-input { width: 100%; padding: 13px 18px 13px 42px; border-radius: 999px; border: 1.5px solid #D9CFB8; background: #FBF8F1; font-size: 15px; color: #2A2620; outline: none; } .mff-search-input:focus { border-color: #C89B3C; box-shadow: 0 0 0 3px rgba(200,155,60,.18); } .mff-search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #3F5872; font-size: 15px; pointer-events: none; } .mff-search-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; } .mff-empty { padding: 24px 16px; text-align: center; color: #3F5872; font-size: 13.5px; } .mff-hero { background: linear-gradient(135deg, #1F3A54 0%, #2c4b76 100%); border-radius: 12px; padding: 26px 22px 24px; margin-bottom: 18px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 4px 14px rgba(31,58,84,.25); } .mff-hero:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: #C9A45C; } .mff-hero-title { font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; color: #fff; letter-spacing: .3px; margin: 4px 0 6px; } .mff-hero-sub { font-size: 13.5px; color: #D9E2EC; margin-bottom: 16px; } .mff-hero .mff-search-input-wrap { margin: 0 auto; max-width: 560px; } .mff-hero .mff-search-input { padding: 16px 20px 16px 48px; font-size: 16px; background: #fff; border: 2px solid transparent; box-shadow: 0 3px 10px rgba(0,0,0,.18); } .mff-hero .mff-search-input:focus { border-color: #C9A45C; box-shadow: 0 0 0 4px rgba(201,164,92,.35); } .mff-hero .mff-search-icon { left: 18px; font-size: 18px; } .mff-brand-label { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-weight: 700; color: #1F3A54; margin: 0 0 10px 2px; display: flex; align-items: center; gap: 10px; } .mff-brand-label:after { content: ""; flex: 1; height: 1px; background: #C9A45C; opacity: .7; } .mff-search-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; margin-bottom: 16px; } .mff-brand { position: relative; background: #fff; border: 2px solid #E3DCC8; border-radius: 10px; overflow: hidden; cursor: pointer; user-select: none; display: flex; flex-direction: column; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; } .mff-brand:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(31,58,84,.15); border-color: #C9A45C; } .mff-brand-logo { height: 72px; display: flex; align-items: center; justify-content: center; padding: 8px 22px; background: #fff; } .mff-brand-logo img { width: 100%; height: 100%; object-fit: contain; display: block; } .mff-brand-word { font-family: Georgia, 'Times New Roman', serif; font-size: 13px; font-weight: 700; color: #1F3A54; text-align: center; line-height: 1.2; } .mff-brand-name { background: #F1EBDA; color: #1F3A54; text-align: center; font-size: 11.5px; font-weight: 700; padding: 7px 4px 6px; line-height: 1.25; min-height: 42px; flex: 1; display: flex; flex-direction: column; justify-content: center; } .mff-brand-name span { display: block; font-size: 10.5px; font-weight: 600; color: #6E7F5C; margin-top: 1px; } .mff-brand.mff-active { border-color: #C9A45C; box-shadow: 0 0 0 2px #C9A45C, 0 6px 14px rgba(31,58,84,.25); transform: translateY(-2px); } .mff-brand.mff-active .mff-brand-name { background: #1F3A54; color: #fff; } .mff-brand.mff-active .mff-brand-name span { color: #E8D3A0; } .mff-brand.mff-active:after { content: "\2713"; position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: #C9A45C; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; } @media (max-width: 480px) { .mff-hero { padding: 20px 14px 18px; } .mff-hero-title { font-size: 21px; } .mff-search-filters { grid-template-columns: repeat(3, 1fr); gap: 8px; } .mff-brand-logo { height: 54px; } .mff-card { flex-basis: 132px; } }  .mff-thumb { width: 100%; aspect-ratio: 1/1; cursor: zoom-in; border-radius: 6px; background: #fff; border: 1px solid #EDE7D6; display: flex; align-items: center; justify-content: center; overflow: hidden; } .mff-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; } .mff-thumb-empty { font-size: 30px; color: #D9CFB8; } .mff-thumb:has(.mff-thumb-empty) { cursor: default; }
+ .mff-pop { grid-column: 1/-1; background: #FBF8F1; border: 2px solid #C9A45C; border-radius: 12px; padding: 12px 0 12px; position: relative; opacity: 0; transform: translateY(-12px) scale(.98); transform-origin: top center; transition: opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1); margin-bottom: 6px; }
+ .mff-pop.mff-in { opacity: 1; transform: none; }
+ .mff-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px 10px; font-size: 13px; color: #3F5872; } .mff-pop-head strong { font-family: Georgia, serif; font-size: 16px; color: #1F3A54; } .mff-pop-x { border: 0; background: #1F3A54; color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 5px 12px; cursor: pointer; }
+ .mff-trackwrap { position: relative; }
+ .mff-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding: 4px 24px 10px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #C9A45C #EDE7D6; }
+ .mff-card { flex: 0 0 150px; scroll-snap-align: start; background: #fff; border: 2px solid #EDE7D6; border-radius: 10px; padding: 8px; cursor: pointer; animation: mffSlide .45s cubic-bezier(.2,.8,.2,1) both; transition: border-color .15s, box-shadow .15s; } .mff-card:hover { border-color: #C9A45C; } .mff-card.mff-sel { border-color: #C9A45C; box-shadow: 0 0 0 2px #C9A45C, 0 5px 12px rgba(31,58,84,.2); }
+ @keyframes mffSlide { from { opacity: 0; transform: translateX(46px); } to { opacity: 1; transform: none; } }
+ .mff-card-name { font-size: 12.5px; font-weight: 700; color: #1F3A54; margin: 8px 0 4px; line-height: 1.25; min-height: 32px; } .mff-card-price { font-size: 15px; font-weight: 800; color: #6E7F5C; }
+ .mff-arr { position: absolute; top: 40%; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #1F3A54; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); z-index: 2; } .mff-arr:hover { background: #C9A45C; } .mff-l { left: 0; } .mff-r { right: 0; }
+ @media (hover: none) { .mff-arr { display: none; } } @media (hover: hover) { .mff-track { scroll-snap-type: none; } }
+ .mff-tip { text-align: center; font-size: 11.5px; color: #6E7F5C; padding: 0 14px; } .mff-pdetail { margin: 10px 14px 0; padding: 12px 14px; background: #F1EBDA; border-radius: 8px; border-left: 4px solid #C9A45C; font-size: 13px; line-height: 1.6; color: #2A2620; white-space: pre-line; animation: mffFade .3s ease both; } .mff-pdetail b { display: block; color: #1F3A54; font-size: 14px; margin-bottom: 4px; } .mff-pdetail i { color: #6E7F5C; }
+ @keyframes mffFade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+ .mff-lightbox { position: fixed; inset: 0; background: rgba(20,30,40,.82); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 9999; padding: 16px; cursor: zoom-out; } .mff-lightbox.mff-open { display: flex; } .mff-lightbox-img { background: #fff; border-radius: 8px; max-width: 92%; max-height: 78%; width: auto; height: auto; min-width: 240px; object-fit: contain; padding: 10px; } .mff-lightbox-cap { color: #F6F1E4; font-size: 14px; font-weight: 600; margin-top: 12px; text-align: center; } .mff-lightbox-x { position: absolute; top: 10px; right: 16px; color: #F6F1E4; font-size: 30px; line-height: 1; } .mff-brand-word, .mff-brand-name { overflow-wrap: anywhere; padding-left: 4px; padding-right: 4px; } .mff-navy .mff-brand-logo { background: linear-gradient(135deg, #1F3A54 0%, #2c4b76 100%); padding: 8px 10px; border-bottom: 3px solid #C9A45C; } .mff-navy .mff-brand-word { color: #fff; font-size: 15.5px; letter-spacing: .2px; line-height: 1.25; } .mff-navy .mff-brand-name { min-height: 30px; padding: 6px 4px; } .mff-navy .mff-brand.mff-active:after { top: 4px; right: 4px; width: 16px; height: 16px; font-size: 10px; } .mff-navy .mff-brand-logo { padding: 8px 14px; } .mff-navy .mff-brand-word { font-size: 14.5px; } .mff-navy .mff-brand-logo { height: auto; min-height: 54px; padding: 8px 6px; } .mff-navy .mff-brand-word { overflow-wrap: break-word; word-break: normal; }.mff-other{margin:14px 4px 4px;border-top:2px solid #C9A45C;padding-top:10px}.mff-other-h{font:700 15px Georgia,serif;color:#1F3A54;margin-bottom:6px}.mff-o{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;margin:0 0 6px;background:#fff;border:1px solid #dfe5ee;border-left:4px solid #C9A45C;border-radius:8px;text-decoration:none;color:#1F3A54;font:600 14px Arial,sans-serif}.mff-o:hover{background:#FFF9EA}.mff-o em{font-style:normal;font-weight:700;color:#8a6a1f;white-space:nowrap;font-size:13px}.mff-o-more{justify-content:center;background:#1F3A54;color:#fff;border-color:#1F3A54}.mff-o-more:hover{background:#2c5282}.mff-noanim .mff-card{animation:none!important}.mff-card{animation-fill-mode:backwards!important;transition:border-color .2s,box-shadow .2s,transform .25s cubic-bezier(.2,.8,.2,1)}.mff-card.mff-sel{transform:translateY(-3px)}.mff-pop{will-change:opacity,transform}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}} .mff-ob{display:none;margin:12px auto 0;padding:9px 18px;border:0;border-radius:999px;background:#fff;color:#1F3A54;font:700 14px inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}.mff-ob.mff-show{display:inline-block}.mff-ob:hover{transform:translateY(-1px)}.mff-ob.mff-bump{animation:mffBump .35s}.mff-ob b{background:#C9A45C;color:#1F3A54;border-radius:999px;padding:1px 8px;margin-left:4px}@keyframes mffBump{40%{transform:scale(1.08)}}
+ .mff-op{display:none;margin:0 0 16px;border:1px solid #e4dcc8;border-radius:14px;background:#fff;box-shadow:0 6px 22px rgba(31,58,84,.14);overflow:hidden}.mff-op.mff-open{display:block;animation:mffUp .3s ease both}@keyframes mffUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ .mff-op-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(135deg,#1F3A54,#2c4b76);color:#fff;font-weight:700;font-size:16px;border-bottom:3px solid #C9A45C}.mff-op-h button{background:none;border:0;color:#fff;font-size:14px;cursor:pointer;font-family:inherit}
+ .mff-op-b{padding:14px 16px}.mff-ol{margin:0 0 10px}.mff-oi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.mff-oi-n{flex:1;font-size:14px;color:#1F3A54;font-weight:600;line-height:1.3}.mff-oi-n small{display:block;color:#777;font-weight:400}.mff-q{display:flex;align-items:center;gap:2px}.mff-q button{width:30px;height:30px;border-radius:50%;border:1px solid #d9cfb5;background:#faf6ea;color:#1F3A54;font-size:17px;cursor:pointer;line-height:1;font-family:inherit}.mff-q span{min-width:24px;text-align:center;font-weight:700;color:#1F3A54}.mff-oi-x{background:none;border:0;color:#a33;font-size:12px;cursor:pointer;font-family:inherit;padding:4px}
+ .mff-ot{display:flex;justify-content:space-between;font-weight:700;color:#1F3A54;padding:8px 0 4px;font-size:15px}.mff-tx{font-size:12px;color:#777;text-align:right;margin:0 0 6px}.mff-ot.mff-sub{font-weight:400;font-size:13.5px;padding:3px 0}.mff-ot.mff-sub+.mff-ot:not(.mff-sub){border-top:1px solid #eee;margin-top:4px}.mff-on{background:#FFF9EA;border:1px solid #eadfbd;border-radius:10px;padding:10px 12px;font-size:13px;color:#4b4b4b;line-height:1.45;margin:6px 0 12px}
+ .mff-of label{display:block;font-size:12.5px;font-weight:700;color:#1F3A54;margin:9px 0 3px}.mff-of input,.mff-of select,.mff-of textarea{width:100%;padding:10px 12px;border:1px solid #cfc6ad;border-radius:9px;font:15px inherit;font-family:inherit;background:#fff}.mff-of textarea{min-height:60px;resize:vertical}.mff-of input:focus,.mff-of textarea:focus{outline:2px solid #C9A45C;border-color:#C9A45C}
+ .mff-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:#C9A45C;color:#1F3A54;font:800 15px inherit;font-family:inherit;cursor:pointer;transition:transform .15s,opacity .2s}.mff-send:hover{transform:translateY(-1px)}.mff-send[disabled]{opacity:.6;cursor:default;transform:none}.mff-os{font-size:13px;margin-top:8px;min-height:18px}.mff-os.mff-err{color:#a33}
+ .mff-add{margin-top:12px;padding:10px 18px;border:0;border-radius:999px;background:#1F3A54;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer;transition:transform .15s,background .2s}.mff-add:hover{transform:translateY(-1px)}.mff-add.mff-added{background:#2e7d4f}.mff-vo{display:inline-block;margin:12px 0 0 12px;font-size:13.5px;font-weight:700;color:#1F3A54;text-decoration:underline;cursor:pointer}
+ .mff-done{padding:26px 18px;text-align:center;color:#1F3A54}.mff-done h3{margin:0 0 8px;font-size:20px}.mff-done p{margin:6px 0;font-size:14.5px;line-height:1.5}.mff-hp{position:absolute;left:-9999px;opacity:0}
+ .mff-pr{display:flex;align-items:center;justify-content:space-between}.mff-qa{width:30px;height:30px;border-radius:50%;border:0;background:#1F3A54;color:#fff;font:700 20px/1 inherit;font-family:inherit;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s;flex:0 0 auto}.mff-qa:hover{transform:scale(1.1);background:#C9A45C;color:#1F3A54}.mff-qa.mff-ok{background:#2e7d4f;color:#fff;transform:scale(1.12)}
+ @media (prefers-reduced-motion:reduce){.mff-op.mff-open,.mff-ob.mff-bump{animation:none}}
+</style>
+  <style> .mff-gh{font-family:Georgia,serif;font-weight:700;font-size:14px;color:#1F3A54;margin:12px 0 2px;padding-bottom:3px;border-bottom:2px solid #C9A45C}.mff-gh:first-child{margin-top:0}.mff-gh-sp{color:#6E7F5C}.mff-gh-rq{color:#8a5a1f}.mff-tbq{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#FBF3DE;border:1px solid #E6D3A0;color:#7a5a14;font-size:11.5px;font-weight:700;white-space:nowrap}.mff-oi-n small b{color:#6E7F5C}</style>
+<style>
+#mff-search-widget .mff-ob{background:#1F3A54;color:#fff;box-shadow:0 2px 8px rgba(31,58,84,.25)}
+#mff-search-widget .mff-ob b{background:#C9A45C;color:#1F3A54}
+#mff-search-widget .mfr-hero{text-align:center;padding:4px 0 6px}
+#mff-search-widget .mfr-title{font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:700;color:#1F3A54;margin:0 0 6px;line-height:1.2}
+#mff-search-widget .mfr-sub{font-size:15px;color:#3F5872;line-height:1.5;margin:0 auto;max-width:560px}
+#mff-search-widget .mfr-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 18px;padding:0;list-style:none}
+#mff-search-widget .mfr-steps li{background:#FBF8F1;border:1px solid #E4DCC8;border-radius:12px;padding:12px 10px;text-align:center;font-size:13px;line-height:1.35;color:#1F3A54}
+#mff-search-widget .mfr-steps b{display:flex;width:28px;height:28px;margin:0 auto 6px;border-radius:50%;background:#1F3A54;color:#fff;align-items:center;justify-content:center;font-size:14px}
+#mff-search-widget .mfr-card{background:#fff;border:2px solid #C9A45C;border-radius:14px;box-shadow:0 6px 22px rgba(31,58,84,.12);overflow:hidden;margin-bottom:16px}
+#mff-search-widget .mfr-card-h{background:linear-gradient(135deg,#1F3A54,#2c4b76);color:#fff;padding:13px 18px;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px;border-bottom:3px solid #C9A45C}
+#mff-search-widget .mfr-form{padding:16px 18px 20px}
+#mff-search-widget .mfr-form label{display:block;font-size:13px;font-weight:700;color:#1F3A54;margin:14px 0 4px}
+#mff-search-widget .mfr-form label small{font-weight:400;color:#6B7A89}
+#mff-search-widget .mfr-form input[type=text],#mff-search-widget .mfr-form input[type=number],#mff-search-widget .mfr-form input[type=url],#mff-search-widget .mfr-form textarea{width:100%;padding:11px 12px;border:1.5px solid #D9CFB8;border-radius:10px;font-size:16px;font-family:inherit;color:#2A2620;background:#fff;outline:0}
+#mff-search-widget .mfr-form textarea{min-height:92px;resize:vertical}
+#mff-search-widget .mfr-form input:focus,#mff-search-widget .mfr-form textarea:focus{border-color:#C9A45C;box-shadow:0 0 0 3px rgba(201,164,92,.3)}
+#mff-search-widget .mfr-row{display:grid;grid-template-columns:1fr 110px;gap:12px}
+#mff-search-widget .mfr-hint{font-size:12.5px;color:#6B7A89;margin:4px 0 0;line-height:1.4}
+#mff-search-widget .mfr-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+#mff-search-widget .mfr-ph,#mff-search-widget .mfr-add{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden}
+#mff-search-widget .mfr-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #C9A45C;background:#FBF8F1;color:#1F3A54;font-weight:700;font-size:13px;cursor:pointer;text-align:center;padding:6px;font-family:inherit}
+#mff-search-widget .mfr-add span{font-size:26px;line-height:1}
+#mff-search-widget .mfr-ph{border:1px solid #D9CFB8;background:#eee}
+#mff-search-widget .mfr-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#mff-search-widget .mfr-ph button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(31,58,84,.9);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+#mff-search-widget .mfr-file{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#mff-search-widget .mfr-note{margin:16px 0 0;padding:11px 13px;background:#FBF3DE;border:1px solid #E6D3A0;border-radius:10px;font-size:13px;line-height:1.5;color:#3a3226}
+#mff-search-widget .mfr-send{display:block;width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:999px;background:#1F3A54;color:#fff;font:700 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(31,58,84,.3)}
+#mff-search-widget .mfr-send:hover{background:#2c4b76}
+#mff-search-widget .mfr-send[disabled]{background:#8896a5;cursor:default;box-shadow:none}
+#mff-search-widget .mfr-msg{margin-top:14px;font-size:14px;line-height:1.45;border-radius:10px}
+#mff-search-widget .mfr-msg.mfr-err{padding:10px 12px;background:#FBE4E0;border:1px solid #E7A59B;color:#7a1d10}
+#mff-search-widget .mfr-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#mff-search-widget .mfr-added{padding:24px 20px 22px;text-align:center}
+#mff-search-widget .mfr-added h3{font-family:Georgia,'Times New Roman',serif;font-size:22px;color:#1F3A54;margin:0 0 8px}
+#mff-search-widget .mfr-added p{font-size:15px;line-height:1.55;color:#3a3226;margin:8px auto;max-width:520px}
+#mff-search-widget .mfr-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#mff-search-widget .mfr-btn{padding:12px 22px;border-radius:999px;font:700 14.5px -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;cursor:pointer}
+#mff-search-widget .mfr-btn-p{border:0;background:#1F3A54;color:#fff}
+#mff-search-widget .mfr-btn-s{border:2px solid #C9A45C;background:#fff;color:#1F3A54}
+@media (max-width:560px){#mff-search-widget .mfr-title{font-size:23px}#mff-search-widget .mfr-steps{grid-template-columns:repeat(2,1fr)}#mff-search-widget .mfr-row{grid-template-columns:1fr 96px}#mff-search-widget .mfr-form{padding:14px 14px 18px}}
+</style>
+
+  <div class="mfr-hero">
+    <h2 class="mfr-title">Can&rsquo;t find it? Request it.</h2>
+    <p class="mfr-sub">Tell us what you&rsquo;re looking for. Add a photo or describe it, and we&rsquo;ll check whether we can get it for you. If we can, we&rsquo;ll text you the price and a payment link. If we can&rsquo;t, we&rsquo;ll let you know.</p>
+  </div>
+  <ol class="mfr-steps">
+    <li><b>1</b>Add your item to your order list</li>
+    <li><b>2</b>Send it. We look for it (within 1 business day)</li>
+    <li><b>3</b>We text you the price and a payment link</li>
+    <li><b>4</b>Pay, and we order it. We text you when it&rsquo;s in</li>
+  </ol>
+  <button type="button" id="mff-ob" class="mff-ob">&#128722; Your order list <b id="mff-obn">0</b></button>
+  <div id="mff-op" class="mff-op"></div>
+  <div class="mfr-card" id="mfr-card">
+    <div class="mfr-card-h">Item request</div>
+    <form class="mfr-form" id="mfr-form" novalidate autocomplete="off">
+      <label for="mfr-item">What are you looking for? *</label>
+      <input type="text" id="mfr-item" name="wanted" maxlength="140" placeholder="e.g. 100 ft of 4x2 woven wire fencing">
+      <p class="mfr-hint">If it&rsquo;s sold by length or weight, put that in the description (like &ldquo;100 ft&rdquo;).</p>
+      <label for="mfr-details">More details <small>(optional: brand, model #, size, color, anything that helps)</small></label>
+      <textarea id="mfr-details" name="details" maxlength="800"></textarea>
+      <div class="mfr-row">
+        <div><label for="mfr-link">Link to the item <small>(optional)</small></label><input type="url" id="mfr-link" name="link" maxlength="300" placeholder="https://" inputmode="url"></div>
+        <div><label for="mfr-qty">How many?</label><input type="number" id="mfr-qty" name="qty" min="1" max="999" value="1" inputmode="numeric"></div>
+      </div>
+      <label for="mfr-need">When do you need it? <small>(optional)</small></label>
+      <input type="text" id="mfr-need" name="need" maxlength="100" placeholder="e.g. by the end of the month, no rush">
+      <label>Photos <small>(optional, up to 3: the item, its label or tag, a catalog page)</small></label>
+      <div class="mfr-photos" id="mfr-photos"></div>
+      <input class="mfr-file" type="file" id="mfr-file" accept="image/*" multiple>
+      <p class="mfr-hint" id="mfr-phhint"></p>
+      <input class="mfr-hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="mfr-note"><b>You are not paying now.</b> We check whether we can get it, then text you the price and a payment link. We only order it after you pay, and we text you when it arrives for pickup at Malabar Feed and Farm. We can&rsquo;t get everything, and if we can&rsquo;t, we&rsquo;ll tell you.</div>
+      <div class="mfr-msg" id="mfr-msg" role="alert"></div>
+      <button type="submit" class="mfr-send" id="mfr-send">Add to my order list</button>
+    </form>
+  </div>
+
+<script>
+(function() {
+var ORDER_ON_FORCE = true;
+function escapeHtml(s) {
+return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function mffSettle(cb) { var f = window.frameElement, n = 0, last = -1, t0 = Date.now(); (function tick() { var h = document.documentElement.scrollHeight, ok = !f || f.getBoundingClientRect().height >= h - 4; if (ok && h === last) n++; else n = 0; last = h; if (n >= 2 || Date.now() - t0 > 900) cb(); else setTimeout(tick, 60); })(); }
+function mffGo(el, tail) { mffSettle(function() { if (!el.isConnected) return; var T = el.closest('.mff-track'); if (T) { var tl = T.scrollLeft + el.getBoundingClientRect().left - T.getBoundingClientRect().left - (T.clientWidth - el.offsetWidth) / 2; T.scrollTo({ left: Math.max(0, tl), behavior: 'smooth' }); } var a = el.getBoundingClientRect(), b = (tail || el).getBoundingClientRect(), top = a.top, ht = b.bottom - a.top, f = window.frameElement; if (f && parent !== window) { var ph = parent.innerHeight, base = f.getBoundingClientRect().top + parent.pageYOffset + top, dest = ht > ph * 0.86 ? base - ph * 0.08 : base - (ph - ht) / 2; parent.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' }); } else { var ph2 = window.innerHeight, d2 = ht > ph2 * 0.86 ? window.pageYOffset + top - ph2 * 0.08 : window.pageYOffset + top - (ph2 - ht) / 2; window.scrollTo({ top: Math.max(0, d2), behavior: 'smooth' }); } }); }
+var ORDER_URL = 'https://script.google.com/macros/s/AKfycbzTX8ZW_9jTBZGbzlmQ3MHkjZrbnE_oeZ0cZGEGVCg7A4cUxn8UyWAgtbsux_4q8zoRgg/exec';
+var ORDER_KEY = '8f91c948-aedc-4e33-b92c-6126bc11ba84';
+var USE_SHEET = ORDER_URL.indexOf('PASTE') !== 0, USE_MAIL = ORDER_KEY.indexOf('PASTE') !== 0;
+var ORDER_ON = USE_SHEET || USE_MAIL;
+var CART = [], obEl = document.getElementById('mff-ob'), opEl = document.getElementById('mff-op');
+function cLoad() { try { CART = JSON.parse(localStorage.getItem('mffCart') || '[]'); } catch (e) { CART = []; } if (!Array.isArray(CART)) CART = []; }
+function cSave() { try { localStorage.setItem('mffCart', JSON.stringify(CART)); } catch (e) {} }
+function cAdd(p) { var f = CART.filter(function(i) { return i.n === p.n; })[0]; if (f) f.q++; else CART.push({ n: p.n, p: p.p, q: 1, so: p.so ? 1 : 0, sku: p.sku || '' }); cSave(); }
+function mffQa(p) { return ORDER_ON && parseFloat(p.p) ? '<button type="button" class="mff-qa" aria-label="Add to order" title="Add to order">+</button>' : ''; }
+function cCount() { return CART.reduce(function(s, i) { return s + (i.rq ? 1 : i.q); }, 0); }
+var TAXN = {"(Alligator Brand) Vita Cockatiel":1,"(Alligator Brand) Vita Parakeet":1,"(Alligator Brand) Vita Parrot 20#":1,"(Alligator Brand) Vita Parrot 40#":1,"Badlands Ranch Beef 24oz":1,"Badlands Ranch Beef 64oz":1,"Badlands Ranch Chicken 24oz":1,"Badlands Ranch Chicken 64oz":1,"Badlands Ranch lamb and venison 24oz":1,"Blackoil Sunflower 5#":1,"Blackoil Sunflower Seeds 25#":1,"Blackoil Sunflower Seeds 50#":1,"Derby Gold FINE":1,"Dia Hi Energy Dog":1,"Dia Nat Active Cat 18#":1,"Dia Nat Active Cat 6#":1,"Dia Nat Adult dog 20# (Lamb/Rice)":1,"Dia Nat Adult dog 40# (Lamb meal/Rice)":1,"Dia Nat Adult dog 6# (Lamb meal/Rice)":1,"Dia Nat All Life Stages 40# (Chicken/Rice)":1,"Dia Nat Beef Dinner Wet Dog Food":1,"Dia Nat Chicken Dinner Wet Cat Food 5.5oz":1,"Dia Nat Chicken Dinner Wet Dog Food":1,"Dia Nat Extreme Athlete 40#":1,"Dia Nat Indoor Cat 18#":1,"Dia Nat Indoor Cat 6#":1,"Dia Nat Indoor Cat Canned 5.5oz":1,"Dia Nat Kitten Chicken&Rice 6#":1,"Dia Nat Lamb Dinner Can Dog":1,"Dia Nat Large Breed Adult Dog 40# (Chicken/Rice)":1,"Dia Nat Large Breed Adult Dog 40# (Lamb/Rice)":1,"Dia Nat Large Breed Puppy 20# (Lamb/Rice)":1,"Dia Nat Large Breed Puppy 40# (Lamb/Rice)":1,"Dia Nat Light Adult 30# (Lamb meal/Rice)":1,"Dia Nat Light Adult dog 15# (lamb meal/rice)":1,"Dia Nat Senior 18# (chicken, egg, oatmeal)":1,"Dia Nat Senior 35# (chicken, egg, oatmeal)":1,"Dia Nat Senior 6# (chicken, egg, oatmeal)":1,"Dia Nat Skin & Coat 15#":1,"Dia Nat Skin & Coat 30#":1,"Dia Nat Small Breed Adult 6# (Lamb & Rice)":1,"Dia Nat Small Breed Adult Chicken/Rice 18#":1,"Dia Nat Small Breed Adult Dog 6# (Chicken/Rice)":1,"Dia Nat Small Breed Adult dog 18# (Lamb/Rice)":1,"Dia Nat Small/Medium Breed Puppy 18# (Chicken/Rice)":1,"Dia Nat Small/Medium Breed Puppy 40# (Chicken/Rice)":1,"Dia Nat Small/Medium Breed Puppy 6# (Chicken & Rice)":1,"Dia Nat Whitefish for Adult Cats & Kittens 5.5oz":1,"Dia Nat adult dog 40# (Beef/Rice)":1,"Dia Premium Adult Dog":1,"Dia Pro 89":1,"Dr Marty Active Vitality 16oz":1,"Dr Marty Active Vitality 48oz":1,"Dr Marty Essential Wellness 16oz":1,"Dr Marty Essential Wellness 48oz":1,"Dr Marty Essential Wellness 80oz":1,"Dr Marty Healthy Digestion 16oz":1,"Dr Marty Healthy Digestion 48oz":1,"Dr Marty Sensitivity Select 16oz":1,"Dr Marty Sensitivity Select 48oz":1,"Dr Marty Small Breed 16oz":1,"Dr Marty Small Breed 48oz":1,"Earthborn Coastal Catch 12.5#":1,"Earthborn Coastal Catch 25#":1,"Earthborn Coastal Catch 4#":1,"Earthborn Holistic Catalina Catch Can 5.5oz":1,"Earthborn Holistic Chicken Cacciatori Can 5.5oz":1,"Earthborn Holistic Chicken Fricassee Can 5.5oz":1,"Earthborn Holistic Chicken Jumble With Liver Can 5.5oz":1,"Earthborn Holistic Harbor Harvest Can 5.5oz":1,"Earthborn Holistic Monterey Medley Can 5.5oz":1,"Earthborn Holistic Primitive Feline 12.5#":1,"Earthborn Holistic Primitive Feline 4#":1,"Earthborn Holistic Wild Sea Catch 12.5#":1,"Earthborn Holistic Wild Sea Catch 4#":1,"Earthborn Meadow Feast 12.5#":1,"Earthborn Meadow Feast 25#":1,"Earthborn Meadow Feast 4#":1,"Happy Hen Treat Square (any flavor)":1,"Higgins Spray Millet (12)":1,"Higgins Sunburst Guinea Pig 25#":1,"Higgins Sunburst Guinea Pig 6 lb":1,"Higgins Sunburst Parrot 3#":1,"Higgins Sunburst Rabbit 25#":1,"Higgins Sunburst Rabbit 3#":1,"Higgins Sunburst Rabbit 6#":1,"Higgins Supreme Cockatiel #50":1,"Higgins Vita Cockatiel 25#":1,"Higgins Vita Dove 25#":1,"Higgins Vita Finch 25#":1,"Higgins Vita Parakeet 25#":1,"Higgins Vita Parrot 25#":1,"Higgins Vita Seed Cockatiel Bird Food 2.5#":1,"Hurdz Hemp Shavings 33#":1,"King Flake (Large)":1,"Mealworms 1#":1,"Mealworms 2#":1,"Mealworms 4#":1,"Mini Pig Skin and Coat Mannapro":1,"Organic Duck Layer 50#":1,"Organic Essential Layer Pellet (35#)":1,"Pigeon Seed 5#":1,"Purina Country Acres Farm Cat":1,"Purina Exclusive Signature Adult Dog Chicken and Brown Rice":1,"Purina Exclusive Signature Lamb/Brown Rice (all life stages)":1,"Purina Exclusive Signature SENIOR Dog":1,"Purina Flock Block":1,"Purina Red Flannel Cat":1,"Purina Tropical Fish chow 50#":1,"Queen Easy Sift Shavings":1,"Queen Medium Flake":1,"Rabbit 10#":1,"SportMix Bacon 40#":1,"SportMix Chicken and Veggie 40#":1,"SportMix Essentials 40#":1,"Stall Pellets (Pine)":1,"Straw":1,"Striped Sunflower 25#":1,"Striped Sunflower 5#":1,"Striped Sunflower 50#":1,"Suet Veryberry":1,"Sunburst Guinea Pig 5#":1,"Suncoast Fine Shavings":1,"Supreme Parakeet 50#":1,"Supreme Pigeon 50#":1,"ToW Ancient Mountain 28#":1,"ToW Ancient Mountain 5#":1,"ToW Ancient Prairie 28#":1,"ToW Ancient Prairie 5#":1,"ToW Ancient Stream 28#":1,"ToW Ancient Stream 5#":1,"ToW Ancient Wetlands 28#":1,"ToW Ancient Wetlands 5#":1,"ToW Appalachian Valley 14#":1,"ToW Appalachian Valley 28#":1,"ToW Appalachian Valley 5#":1,"ToW Canyon River Can 5.5oz":1,"ToW Canyon River Feline 14#":1,"ToW Canyon River Feline 5#":1,"ToW High Prairie 14#":1,"ToW High Prairie 28#":1,"ToW High Prairie 5#":1,"ToW High Prairie Can":1,"ToW PREY Turkey for Cat 15#":1,"ToW PREY Turkey for Cat 6#":1,"ToW Pacific Stream 14#":1,"ToW Pacific Stream 28#":1,"ToW Pacific Stream 5#":1,"ToW Pacific Stream Can":1,"ToW Pine Forest 14#":1,"ToW Pine Forest 28#":1,"ToW Pine Forest 5#":1,"ToW Puppy High Prairie 14#":1,"ToW Puppy High Prairie 28#":1,"ToW Puppy High Prairie 5#":1,"ToW Puppy Pacific Stream 14#":1,"ToW Puppy Pacific Stream 28#":1,"ToW Puppy Pacific Stream 5#":1,"ToW Rocky Mountain 5#":1,"ToW Rocky Mountain Feline 14#":1,"ToW Rocky Mtn. Can 5.5oz":1,"ToW Sierra Mountain 14#":1,"ToW Sierra Mountain 28#":1,"ToW Sierra Mountain Can":1,"ToW Sierra Mtn 5#":1,"ToW Southwest Canyon 14#":1,"ToW Southwest Canyon 28#":1,"ToW Southwest Canyon 5#":1,"ToW Southwest Canyon Can":1,"ToW Wetlands 14#":1,"ToW Wetlands 28#":1,"ToW Wetlands 5#":1,"ToW Wetlands Can":1,"Valu Pak Black Bag 50#":1,"Valu Pak Blue Bag 50#":1,"Valu Pak Brown Bag 50# 21/12":1,"Valu Pak Dominator":1,"Valu Pak Gray Bag 50# 24/20":1,"Valu Pak Orange Bag 50#":1,"Valu Pak Purple 50# 30/20":1,"Valu Pak Red Bag 50# 24/20":1,"Vita Cockatiel 5#":1,"Vita Dove 5#":1,"Vita Finch Seed 5#":1,"Vita Parakeet 5#":1,"Vita Parrot 5#":1,"White Millet 10#":1,"White Millet 50#":1,"Wild Bird #20":1,"Wild Bird Seed 10#":1,"Wild Bird Seed 40#":1,"ZuPreem Fruitblend Large 35#":1,"ZuPreem Fruitblend M/LG 3.5# Parrots/Conures":1,"red pigeon grit 50 lb":1}, TAX_RATE = 0.07;
+function isTax(n) { return TAXN[n] === 1; }
+var FEE_RATE = 0.015;
+function cSubC() { return CART.reduce(function(s, i) { return s + i.q * Math.round((parseFloat(i.p) || 0) * 100); }, 0); }
+function cFeeC() { return Math.round(cSubC() * FEE_RATE); }
+function cTaxC() { var t = CART.reduce(function(s, i) { return s + (isTaxI(i) ? i.q * Math.round((parseFloat(i.p) || 0) * 100) : 0); }, 0); return Math.floor((t * 7 + 49) / 100); }
+function cTotal() { return (cSubC() + cFeeC() + cTaxC()) / 100; }
+function money(v) { return '$' + v.toFixed(2); }
+var FLT = null;
+function mffFloat(c, bump) {
+try {
+if (!FLT) {
+var D = null;
+try { if (parent !== window && parent.document && parent.document.body) D = parent.document; } catch (e) { D = null; }
+if (!D) D = document;
+var old = D.getElementById('mff-float'); if (old && old.parentNode) old.parentNode.removeChild(old);
+var oc = D.getElementById('mff-float-css'); if (oc && oc.parentNode) oc.parentNode.removeChild(oc);
+var st = D.createElement('style'); st.id = 'mff-float-css';
+st.textContent = '.mff-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:10px;margin:0;padding:12px 16px 12px 14px;border:2px solid #C9A45C;border-radius:999px;background:#1F3A54;color:#fff;font:600 15px/1.15 -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 22px rgba(31,58,84,.42),0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}.mff-float.mff-float-on{display:inline-flex}.mff-float:hover{background:#2c4b76}.mff-float:focus-visible{outline:3px solid #C9A45C;outline-offset:3px}.mff-float-i{font-size:20px;line-height:1}.mff-float-t b{color:#E3C98A;font-weight:800}.mff-float-n{background:#C9A45C;color:#1F3A54;border-radius:999px;min-width:24px;padding:2px 8px;font-weight:800;text-align:center}.mff-float.mff-float-bump{animation:mffFltB .45s}@keyframes mffFltB{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}@media (max-width:480px){.mff-float{padding:10px 13px 10px 12px;font-size:13.5px;gap:8px}.mff-float-i{font-size:18px}}@media (prefers-reduced-motion:reduce){.mff-float.mff-float-bump{animation:none}}';
+(D.head || D.body).appendChild(st);
+FLT = D.createElement('button'); FLT.type = 'button'; FLT.id = 'mff-float'; FLT.className = 'mff-float'; FLT.setAttribute('aria-label', 'Cart - your order list');
+FLT.innerHTML = '<span class="mff-float-i">&#128722;</span><span class="mff-float-t"><b>Cart</b> &ndash; your order list</span><span class="mff-float-n">0</span>';
+FLT.addEventListener('click', function() { opOpen(); });
+D.body.appendChild(FLT);
+window.addEventListener('pagehide', function() { if (FLT && FLT.parentNode) FLT.parentNode.removeChild(FLT); });
+}
+FLT.querySelector('.mff-float-n').textContent = c;
+FLT.classList.toggle('mff-float-on', c > 0);
+if (bump && c > 0) { FLT.classList.remove('mff-float-bump'); void FLT.offsetWidth; FLT.classList.add('mff-float-bump'); }
+} catch (e) {}
+}
+function opPill(bump) {
+if (!ORDER_ON) return;
+var c = cCount();
+obEl.classList.toggle('mff-show', c > 0);
+document.getElementById('mff-obn').textContent = c;
+mffFloat(c, bump);
+if (bump) { obEl.classList.remove('mff-bump'); void obEl.offsetWidth; obEl.classList.add('mff-bump'); }
+}
+var SP = { truckWeekday: 4, cutoffWeekday: 2, cutoffHour: 9, cutoffMin: 0, skipTrucks: [], tz: 'America/New_York' };
+var fakeNow = null;
+function nyParts(d) { var f = new Intl.DateTimeFormat('en-US', { timeZone: SP.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d), o = {}; f.forEach(function(p) { o[p.type] = p.value; }); return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute }; }
+function wallMs(p) { return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi); }
+function isoDay(ms) { var d = new Date(ms); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+function pickupDate(now) { var p = nyParts(now), todayMs = Date.UTC(p.y, p.m - 1, p.d), nowMs = wallMs(p), dow = new Date(todayMs).getUTCDay(), thu = todayMs + (SP.truckWeekday - dow) * 864e5; for (var k = 0; k < 12; k++) { var t = thu + k * 7 * 864e5, cutoff = t - (SP.truckWeekday - SP.cutoffWeekday) * 864e5 + (SP.cutoffHour * 60 + SP.cutoffMin) * 60000; if (nowMs < cutoff && SP.skipTrucks.indexOf(isoDay(t)) < 0) return new Date(t); } return null; }
+function etaText() { var d = pickupDate(fakeNow || new Date()); return d ? d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }) : 'a date we will confirm'; }
+function mffSpRefresh() { if (window.mffEtaRender) window.mffEtaRender(); if (opEl.classList.contains('mff-open')) opList(); }
+try { fetch('https://malabarfeed.github.io/malabar-widgets/special-order/config.json?t=' + Math.floor(Date.now() / 600000)).then(function(r) { return r.json(); }).then(function(j) { if (!j || typeof j !== 'object') return; ['truckWeekday', 'cutoffWeekday', 'cutoffHour', 'cutoffMin'].forEach(function(k) { if (typeof j[k] === 'number') SP[k] = j[k]; }); if (Array.isArray(j.skipTrucks)) SP.skipTrucks = j.skipTrucks; mffSpRefresh(); }).catch(function() {}); } catch (e) {}
+function isTaxI(i) { return i.so == 1 || TAXN[i.n] === 1; }
+function opRqRow(i, k) { var dt = String(i.details || '').replace(/\s+/g, ' ').slice(0, 90), np = (i.photos && i.photos.length) || 0; return '<div class="mff-oi"><div class="mff-oi-n">' + escapeHtml(i.n) + ' <span class="mff-tbq">Price to be quoted</span><small>' + (i.q > 1 ? 'Qty ' + i.q + (dt || np ? ' &middot; ' : '') : '') + escapeHtml(dt) + (dt && np ? ' &middot; ' : '') + (np ? np + ' photo' + (np > 1 ? 's' : '') + ' attached' : '') + '</small></div><button type="button" class="mff-oi-x" data-k="' + k + '" data-d="x">Remove</button></div>'; }
+function opRqTotals(hasRq, priced) { var rows = opEl.querySelectorAll('.mff-ot'); for (var r = 0; r < rows.length; r++) rows[r].style.display = (hasRq && !priced) ? 'none' : ''; var tx = opEl.querySelector('.mff-tx'); if (tx) { if (tx.getAttribute('data-o') === null) tx.setAttribute('data-o', tx.innerHTML); tx.innerHTML = hasRq ? (priced ? 'Does not include your item request. We text you its price once we find it.' : '') : tx.getAttribute('data-o'); tx.style.display = (hasRq && !priced) ? 'none' : ''; } }
+function opRow(i, k) { if (i.rq) return opRqRow(i, k); return '<div class="mff-oi"><div class="mff-oi-n">' + escapeHtml(i.n) + '<small>' + money(parseFloat(i.p) || 0) + ' each' + (i.so ? ' &middot; <b>Special order</b>' : '') + (isTaxI(i) ? ' &middot; <b>+ 7% sales tax</b>' : '') + '</small></div><div class="mff-q"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Less">&minus;</button><span>' + i.q + '</span><button type="button" data-k="' + k + '" data-d="1" aria-label="More">+</button></div><button type="button" class="mff-oi-x" data-k="' + k + '" data-d="x">Remove</button></div>'; }
+function opList() {
+var L = opEl.querySelector('.mff-ol'); if (!L) return;
+var hasSp = CART.some(function(i) { return i.so; }), hasReg = CART.some(function(i) { return !i.so && !i.rq; }), hasRq = CART.some(function(i) { return i.rq; });
+if (!CART.length) { L.innerHTML = '<div class="mff-on">Your list is empty. Tap a product, then &ldquo;Add to order&rdquo;.</div>'; }
+else {
+var h = '';
+if ((hasSp || hasRq) && hasReg) h += '<div class="mff-gh">Ready for pickup as soon as you pay</div>';
+CART.forEach(function(i, k) { if (!i.so && !i.rq) h += opRow(i, k); });
+if (hasSp) { h += '<div class="mff-gh mff-gh-sp">Special order &middot; expected in ' + etaText() + '</div>'; CART.forEach(function(i, k) { if (i.so) h += opRow(i, k); }); }
+if (hasRq) { h += '<div class="mff-gh mff-gh-rq">Item request &middot; we look for it, then text you the price</div>'; CART.forEach(function(i, k) { if (i.rq) h += opRow(i, k); }); }
+L.innerHTML = h;
+}
+var sn = opEl.querySelector('#mff-sn');
+if (sn) { var rqT = hasRq ? '<b>Your item request:</b> we look for it within 1 business day and text you the price and a payment link.' + ((hasReg || hasSp) ? ' If you have not paid yet, we can put it on the same link.' : '') + ' Nothing is charged for it until you say yes.' : ''; if (hasSp) { sn.style.display = 'block'; sn.innerHTML = hasReg ? '<b>One payment covers everything.</b> We text you one payment link for your whole order. Your in-stock items are ready for pickup as soon as you have paid. Your special order items are ordered from our supplier once we receive your payment, and are ready after they arrive on <b>' + etaText() + '</b> (our truck comes late morning to early afternoon), as long as we receive your payment promptly. We text you when they are in.' : '<b>Special order.</b> We order these from our supplier once we receive your payment, and they come in on our weekly truck. Expected in <b>' + etaText() + '</b> as long as we receive your payment promptly. We text you as soon as your order is here and ready for pickup.'; if (rqT) sn.innerHTML += '<br><br>' + rqT; } else if (rqT) { sn.style.display = 'block'; sn.innerHTML = rqT; } else sn.style.display = 'none'; }
+opEl.querySelector('#mff-st').textContent = money(cSubC() / 100); opEl.querySelector('#mff-fee').textContent = money(cFeeC() / 100); opEl.querySelector('#mff-tax').textContent = money(cTaxC() / 100); opEl.querySelector('#mff-tt').textContent = money(cTotal());
+opRqTotals(hasRq, hasReg || hasSp);
+opPill();
+}
+function opOpen() {
+if (!opEl.classList.contains('mff-open')) {
+opEl.innerHTML = '<div class="mff-op-h"><span>Your order request</span><button type="button" data-d="close">Close &#10005;</button></div><div class="mff-op-b"><div class="mff-ol"></div><div class="mff-ot mff-sub"><span>Subtotal</span><b id="mff-st"></b></div><div class="mff-ot mff-sub"><span>Online order fee (1.5%)</span><b id="mff-fee"></b></div><div class="mff-ot mff-sub"><span>Sales tax (7%, taxed items only)</span><b id="mff-tax"></b></div><div class="mff-ot"><span>Estimated total</span><b id="mff-tt"></b></div><div class="mff-tx">Sales tax (7%) is added only to items marked &ldquo;+ 7% sales tax&rdquo;.</div><div class="mff-on"><b>Pickup only</b> at Malabar Feed and Farm. <b>You are not paying now.</b> We will confirm stock, then text you a Square payment link <b>during store hours</b> (Mon&ndash;Fri 8:30&ndash;5:30, Sat 8&ndash;4). Orders placed after hours are answered the next business day. Online orders include a 1.5% fee. <b>7% sales tax</b> is added only to the items marked above. Prices are estimates until confirmed. <b>Items are not set aside until payment is received.</b></div><div class="mff-on mff-sn" id="mff-sn" style="display:none"></div><div class="mff-of"><label>Your name *</label><input name="name" autocomplete="name"><label>Email *</label><input name="email" type="email" autocomplete="email"><label>Confirm email * (type it again)</label><input name="email2" type="email" autocomplete="off" placeholder="Same email again"><label>Mobile phone * (we text you the payment link)</label><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="12" placeholder="321-555-0100"><label>Preferred pickup day / time (optional)</label><input name="pickup" placeholder="e.g. Saturday morning"><label>Notes (optional)</label><textarea name="notes"></textarea><input class="mff-hp" name="botcheck" tabindex="-1" autocomplete="off"><button type="button" class="mff-send">Send order request</button><div class="mff-os"></div></div></div>';
+opEl.classList.add('mff-open');
+opList(); opPill();
+}
+mffGo(opEl);
+}
+obEl.addEventListener('click', function() { if (opEl.classList.contains('mff-open')) { opEl.classList.remove('mff-open'); opPill(); } else opOpen(); });
+opEl.addEventListener('click', function(e) {
+if (e.target.closest('.mff-send')) { opSubmit(opEl.querySelector('.mff-of')); return; }
+var b = e.target.closest('[data-d]'); if (!b) return;
+var d = b.getAttribute('data-d');
+if (d === 'close') { opEl.classList.remove('mff-open'); opPill(); return; }
+var k = parseInt(b.getAttribute('data-k'), 10), it = CART[k]; if (!it) return;
+if (d === 'x') CART.splice(k, 1); else if (it.rq) return; else { it.q += parseInt(d, 10); if (it.q < 1) CART.splice(k, 1); }
+cSave(); opList();
+});
+opEl.addEventListener('input', function(e) { var t = e.target; if (!t || t.name !== 'phone') return; var d = t.value.replace(/\D/g, ''); if (d.charAt(0) === '1') d = d.slice(1); d = d.slice(0, 10); t.value = d.length > 6 ? d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; });
+function opSubmit(f) {
+function fe(n) { return f.querySelector('[name=' + n + ']'); }
+var st = f.querySelector('.mff-os'), btn = f.querySelector('.mff-send');
+function v(n) { return (fe(n).value || '').trim(); }
+st.className = 'mff-os';
+if (fe('botcheck').value) return;
+if (!CART.length) { st.className = 'mff-os mff-err'; st.textContent = 'Your order list is empty.'; return; }
+if (!v('name')) { st.className = 'mff-os mff-err'; st.textContent = 'Please enter your name.'; fe('name').focus(); return; }
+if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { st.className = 'mff-os mff-err'; st.textContent = 'Please enter a valid email so we can confirm your order.'; fe('email').focus(); return; }
+if (v('email').toLowerCase() !== v('email2').toLowerCase()) { st.className = 'mff-os mff-err'; st.textContent = 'The two emails do not match. Please check them so we can reach you.'; fe('email2').focus(); return; }
+if (v('phone').replace(/\D/g, '').length < 10) { st.className = 'mff-os mff-err'; st.textContent = 'Please enter your mobile number. We text you the payment link.'; fe('phone').focus(); return; }
+var lines = CART.map(function(i) { if (i.rq) return 'ITEM REQUEST (price to be quoted, NOT in the total): ' + i.q + ' x ' + i.n + (i.details ? ' [' + String(i.details).replace(/\s+/g, ' ') + ']' : '') + (i.photos && i.photos.length ? ' (' + i.photos.length + ' photo(s))' : ''); return (i.so ? '[SPECIAL ORDER] ' : '') + i.q + ' x ' + i.n + ' @ ' + money(parseFloat(i.p) || 0) + ' = ' + money(i.q * (parseFloat(i.p) || 0)) + (isTaxI(i) ? ' [+7% tax]' : ''); }).join('\n');
+var msg = 'PICKUP ORDER REQUEST (not paid, needs your confirmation)\n\n' + lines + '\n\nSubtotal: ' + money(cSubC() / 100) + '\nOnline order fee (1.5%): ' + money(cFeeC() / 100) + '\nSales tax (7%, taxed items only): ' + money(cTaxC() / 100) + '\nEstimated total: ' + money(cTotal()) + '\n\nName: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone (TEXT the payment link): ' + v('phone') + '\nPreferred pickup: ' + (v('pickup') || '-') + '\nNotes: ' + (v('notes') || '-') + '';
+btn.disabled = true; btn.textContent = 'Sending…';
+var ref = 'W' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+var items = CART.map(function(i) { if (i.rq) return { n: i.n, q: i.q, rq: 1, details: i.details || '', photos: i.photos || [] }; return { n: (i.so ? '[SPECIAL ORDER] ' : '') + i.n, p: i.p, q: i.q, so: i.so ? 1 : 0, sku: i.sku || '' }; });
+var jobs = [];
+if (USE_SHEET) jobs.push(fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ref: ref, name: v('name'), email: v('email'), phone: v('phone'), pickup: v('pickup'), notes: v('notes'), items: items, eta: (CART.some(function(i) { return i.so; }) ? etaText() : ''), fee: cFeeC() / 100, tax: cTaxC() / 100, botcheck: '' }) })
+.then(function(r) { return r.json(); }).then(function(j) { return { ok: !!(j && j.ok), id: j && j.id }; }).catch(function() { return { ok: false }; }));
+if (USE_MAIL) jobs.push(fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: ORDER_KEY, subject: 'New pickup order request — ' + v('name') + ' (' + money(cTotal()) + ')', from_name: 'Malabar Feed website', name: v('name'), email: v('email'), phone: v('phone'), message: msg + '\n\nRef: ' + ref }) })
+.then(function(r) { return r.json(); }).then(function(j) { return { ok: !!(j && j.success) }; }).catch(function() { return { ok: false }; }));
+Promise.all(jobs).then(function(rs) {
+var good = rs.filter(function(r) { return r.ok; });
+if (!good.length) throw new Error('fail');
+var num = ''; good.forEach(function(r) { if (r.id) num = r.id; });
+var rqShown = CART.some(function(i) { return i.rq; }), rqOnly = rqShown && !CART.some(function(i) { return !i.rq; }), spShown = CART.some(function(i) { return i.so; }), em = v('email'), ph = v('phone'); CART = []; cSave(); opPill();
+opEl.innerHTML = '<div class="mff-op-h"><span>Order request sent</span><button type="button" data-d="close">Close &#10005;</button></div><div class="mff-done"><h3>Thank you, ' + escapeHtml(v('name') || 'friend') + '!</h3>' + (num ? '<p>Your request number is <b>' + escapeHtml(num) + '</b>.</p>' : '') + (rqOnly ? '<p>We got your item request. We will look for it and <b>text you at ' + escapeHtml(ph) + ' within 1 business day</b> (Mon&ndash;Fri 8:30&ndash;5:30, Sat 8&ndash;4). If we can get it, the text has the price and a payment link. If we cannot, we will let you know.</p><p><b>Nothing is charged until you pay.</b></p>' : '<p>We got your request. If everything is in stock, we will <b>text a Square payment link</b> to <b>' + escapeHtml(ph) + '</b> shortly, during business hours (Mon&ndash;Fri 8:30&ndash;5:30, Sat 8&ndash;4).</p><p>If something is out of stock, we will email <b>' + escapeHtml(em) + '</b>.</p><p>Nothing has been charged yet.</p>') + (spShown ? '<p><b>Special order items</b> are expected in <b>' + etaText() + '</b>. We order them once we receive your payment, and we will text you when they arrive.</p>' : '') + (rqOnly ? '' : '<p><b>Please pay promptly.</b> Inventory changes, and items are not set aside until the payment is received.</p>') + (rqShown && !rqOnly ? '<p><b>Your item request:</b> we will look for it and text you its price within 1 business day.</p>' : '') + '</div>';
+mffGo(opEl);
+}).catch(function() { btn.disabled = false; btn.textContent = 'Send order request'; st.className = 'mff-os mff-err'; st.textContent = 'Sorry, that did not go through. Please try again, or call us and we will take your order.'; });
+}
+function cAddReq(r) { CART.push({ n: r.n, p: '0', q: r.q, rq: 1, details: r.details, photos: r.photos }); cSave(); }
+cLoad(); opPill();
+
+var MAX_PH = 3, MAX_SIDE = 1024, rqPhotos = [];
+var $ = function (id) { return document.getElementById(id); };
+var rform = $('mfr-form'), rmsg = $('mfr-msg'), rgrid = $('mfr-photos'), rfile = $('mfr-file'), rsend = $('mfr-send');
+function rqRender() {
+  var h = '';
+  rqPhotos.forEach(function (p, i) { h += '<div class="mfr-ph"><img alt="Photo ' + (i + 1) + '" src="' + p + '"><button type="button" data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></div>'; });
+  if (rqPhotos.length < MAX_PH) h += '<button type="button" class="mfr-add" id="mfr-addbtn"><span>+</span>' + (rqPhotos.length ? 'Add another' : 'Add a photo') + '</button>';
+  rgrid.innerHTML = h;
+  $('mfr-phhint').textContent = rqPhotos.length ? rqPhotos.length + ' of ' + MAX_PH + ' photos added.' : 'Tap to take a photo or choose one from your phone.';
+}
+rqRender();
+var rqAdded = false, _opPill = opPill;
+opPill = function (bump) {
+  _opPill(bump);
+  if (rqAdded && cCount() === 0) {
+    rqAdded = false;
+    $('mfr-card').innerHTML = '<div class="mfr-added"><p>Need something else?</p><div class="mfr-btns"><button type="button" class="mfr-btn mfr-btn-s" id="mfr-again2">Request another item</button></div></div>';
+    $('mfr-again2').addEventListener('click', function () { try { (window.parent !== window ? parent : window).location.reload(); } catch (e3) { location.reload(); } });
+  }
+};
+rgrid.addEventListener('click', function (e) {
+  var rm = e.target.closest && e.target.closest('[data-rm]');
+  if (rm) { rqPhotos.splice(parseInt(rm.getAttribute('data-rm'), 10), 1); rqRender(); return; }
+  if (e.target.closest && e.target.closest('#mfr-addbtn')) rfile.click();
+});
+function rqShrink(file) {
+  return new Promise(function (resolve, reject) {
+    var fr = new FileReader();
+    fr.onerror = function () { reject(new Error('read')); };
+    fr.onload = function () {
+      var img = new Image();
+      img.onerror = function () { reject(new Error('image')); };
+      img.onload = function () {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, s = Math.min(1, MAX_SIDE / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        var q = 0.74, url = c.toDataURL('image/jpeg', q);
+        while (url.length > 420000 && q > 0.4) { q -= 0.1; url = c.toDataURL('image/jpeg', q); }
+        resolve(url);
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+rfile.addEventListener('change', function () {
+  var files = Array.prototype.slice.call(rfile.files || []).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name); });
+  rfile.value = '';
+  if (!files.length) return;
+  rmsg.className = 'mfr-msg'; rmsg.textContent = '';
+  var list = files.slice(0, MAX_PH - rqPhotos.length), skipped = files.length > list.length;
+  $('mfr-phhint').textContent = 'Adding photo' + (list.length > 1 ? 's' : '') + '...';
+  list.reduce(function (pr, f) {
+    return pr.then(function () { return rqShrink(f).then(function (u) { rqPhotos.push(u); }, function () { rmsg.className = 'mfr-msg mfr-err'; rmsg.textContent = 'Sorry, we could not read one of those photos. Try a different one, or just describe the item.'; }); });
+  }, Promise.resolve()).then(function () { rqRender(); if (skipped) $('mfr-phhint').textContent = 'You can add up to ' + MAX_PH + ' photos.'; });
+});
+function rqFail(t, el) { rmsg.className = 'mfr-msg mfr-err'; rmsg.textContent = t; if (el) { try { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} } return false; }
+rform.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var v = function (n) { return (rform.elements[n].value || '').trim(); };
+  if (v('botcheck')) return;
+  if (v('wanted').length < 3) return rqFail('Please tell us what you are looking for.', rform.elements.wanted);
+  var qty = parseInt(v('qty'), 10); if (!(qty >= 1 && qty <= 999)) qty = 1;
+  var link = v('link'); if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  var parts = []; if (v('details')) parts.push(v('details')); if (link) parts.push('Link: ' + link); if (v('need')) parts.push('Need by: ' + v('need'));
+  cAddReq({ n: v('wanted'), q: qty, details: parts.join('\n'), photos: rqPhotos.slice() });
+  opPill(true); if (opEl.classList.contains('mff-open')) opList();
+  var what = v('wanted');
+  rqAdded = true;
+  $('mfr-card').innerHTML = '<div class="mfr-card-h">Added to your order list</div><div class="mfr-added"><h3>&#10003; ' + escapeHtml(what) + '</h3><p>It&rsquo;s on your order list as an <b>item request</b>. <b>Next:</b> open your order list, add your name and phone, and send it. You can also keep shopping and add more items first.</p><div class="mfr-btns"><button type="button" class="mfr-btn mfr-btn-p" id="mfr-view">View my order list &amp; send</button><button type="button" class="mfr-btn mfr-btn-s" id="mfr-again">Request another item</button></div></div>';
+  $('mfr-view').addEventListener('click', function () { opOpen(); });
+  $('mfr-again').addEventListener('click', function () { try { (window.parent !== window ? parent : window).location.reload(); } catch (e2) { location.reload(); } });
+  opOpen();
+  return false;
+});
+
+})();
+</script>
+</div>
+
+</body></html>
