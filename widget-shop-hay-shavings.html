@@ -64,6 +64,14 @@
 #mff-search-widget .mff-brand[data-l="All"] .mff-brand-logo{height:auto;min-height:0;flex:0 0 auto;padding:10px 0}
 #mff-search-widget .mff-brand[data-l="All"] .mff-brand-name{flex:0 0 auto;padding:0}
 #mff-search-widget .mff-brand[data-l="All"].mff-active:after{top:50%;margin-top:-11px}
+
+#mff-search-widget .mff-brand.mff-photo{position:relative;overflow:hidden;min-height:150px;border-color:#1F3A54;background:linear-gradient(180deg,rgba(20,38,56,.10) 0%,rgba(20,38,56,.82) 100%),var(--ph) center/cover no-repeat #1F3A54}
+#mff-search-widget .mff-brand.mff-photo .mff-brand-logo,#mff-search-widget .mff-brand.mff-photo.mff-active .mff-brand-logo{background:transparent!important;border:0;height:auto;min-height:0;flex:1 1 auto;display:flex;align-items:flex-end;justify-content:center;padding:0 8px 4px}
+#mff-search-widget .mff-brand.mff-photo .mff-brand-word{overflow-wrap:normal;word-break:normal;hyphens:none;color:#fff!important;text-shadow:0 1px 5px rgba(0,0,0,.65);font-size:21px;line-height:1.15}
+#mff-search-widget .mff-brand.mff-photo .mff-brand-name,#mff-search-widget .mff-brand.mff-photo.mff-active .mff-brand-name{background:transparent!important;color:#fff!important;padding:0 8px 11px}
+#mff-search-widget .mff-brand.mff-photo .mff-brand-name span,#mff-search-widget .mff-brand.mff-photo.mff-active .mff-brand-name span{background:#C9A45C;color:#1F3A54}
+#mff-search-widget .mff-brand.mff-photo.mff-active{background:linear-gradient(180deg,rgba(20,38,56,.10) 0%,rgba(20,38,56,.82) 100%),var(--ph) center/cover no-repeat #1F3A54;box-shadow:0 0 0 3px #C9A45C,0 8px 16px rgba(31,58,84,.28)}
+@media (max-width:480px){#mff-search-widget .mff-brand.mff-photo{min-height:138px}#mff-search-widget .mff-brand.mff-photo .mff-brand-word{font-size:17px}}
 </style>
 
   <!--mff-so--><div class="mff-brand-label">Browse by category</div>
@@ -98,21 +106,26 @@ var LOGO_BASE = 'https://img1.wsimg.com/isteam/ip/abdc1752-9b46-4aae-9a5c-918e69
 var brandCounts = {};
 PRODUCTS.forEach(function(p) { var k = p.s + '|' + (p.b || 'Other'), k2 = p.s + '|*'; brandCounts[k] = (brandCounts[k] || 0) + 1; brandCounts[k2] = (brandCounts[k2] || 0) + 1; });
 window.mffLogoFail = function(el) { el.parentNode.innerHTML = '<span class="mff-brand-word">' + el.getAttribute('data-word') + '</span>'; };
+var PHOTOS = {"Hay Bales|Two-Tie Bales": "https://malabarfeed.github.io/malabar-widgets/home-tiles/two-tie.jpg?v=1", "Hay Bales|Three-Tie Bales": "https://malabarfeed.github.io/malabar-widgets/home-tiles/three-tie.jpg?v=1", "Hay Bales|Round Rolls & Blocks": "https://malabarfeed.github.io/malabar-widgets/home-tiles/round-roll.jpg?v=1"};
 function makeChip(label, si) {
 var isAll = (label === 'All'), key = isAll ? 'All' : si + '|' + label, dl = label === '*' ? 'All ' + SECN[si] : label;
 var count = isAll ? PRODUCTS.length : (brandCounts[key] || 0);
 var shown = isAll ? 'Show All' : dl;
 var chip = document.createElement('div');
 chip.className = 'mff-brand' + (key === activeBrand ? ' mff-active' : ''); chip.setAttribute('data-l', key);
+var ph = !isAll && !BRAND_LOGOS[label] && PHOTOS[SECN[si] + '|' + label];
 var logoHtml;
 if (isAll) {
 logoHtml = '<span class=\"mff-brand-word\">Show All</span>';
+} else if (ph) {
+logoHtml = '<span class="mff-brand-word">' + escapeHtml(dl).replace(/\//g, '/&#8203;') + '</span>';
 } else if (BRAND_LOGOS[label]) {
 logoHtml = '<img src="' + LOGO_BASE + encodeURIComponent(BRAND_LOGOS[label]) + '/:/rs=w:300?v=1" alt="' + escapeHtml(label) + '" data-word="' + escapeHtml(label) + '" onerror="mffLogoFail(this)">';
 } else {
 logoHtml = '<span class="mff-brand-word">' + escapeHtml(dl) + '</span>';
 }
 chip.innerHTML = '<div class="mff-brand-logo"' + (BRAND_LOGOS[label] && BRAND_BG[label] ? ' style="background:' + BRAND_BG[label] + ';padding:0;"' : '') + '>' + logoHtml + '</div><div class="mff-brand-name">' + '<span>' + count + (count === 1 ? ' item' : ' items') + '</span></div>';
+if (ph) { chip.classList.add('mff-photo'); chip.style.setProperty('--ph', "url('" + ph + "')"); }
 chip.addEventListener('click', function() {
 activeBrand = (activeBrand === key && !isAll) ? 'All' : key; allOpen = isAll;
 markChips();
