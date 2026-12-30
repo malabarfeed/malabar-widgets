@@ -88,7 +88,8 @@
 </style>
   <style> .mff-eta{margin:0 0 14px}#mff-search-widget .mff-brand-word,#mff-search-widget .mff-navy .mff-brand-word{overflow-wrap:normal;word-break:normal}.mff-dimg{display:block;width:100%;max-width:260px;height:auto;max-height:240px;object-fit:contain;background:#fff;border:1px solid #EDE7D6;border-radius:8px;margin:0 0 8px;cursor:zoom-in}</style>
   <style> .mff-gh{font-family:Georgia,serif;font-weight:700;font-size:14px;color:#1F3A54;margin:12px 0 2px;padding-bottom:3px;border-bottom:2px solid #C9A45C}.mff-gh:first-child{margin-top:0}.mff-gh-sp{color:#6E7F5C}.mff-gh-rq{color:#8a5a1f}.mff-tbq{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#FBF3DE;border:1px solid #E6D3A0;color:#7a5a14;font-size:11.5px;font-weight:700;white-space:nowrap}.mff-oi-n small b{color:#6E7F5C}</style>
-  <!--mff-so--><div class="mff-brand-label">Browse by type</div>
+  <style>#mff-search-widget .mff-brand-logo.mff-photo,#mff-search-widget .mff-navy .mff-brand-logo.mff-photo{flex:0 0 108px!important;height:108px!important;min-height:0!important;padding:0!important;background:#fff!important;border-bottom:1px solid #EDE7D6;overflow:hidden}#mff-search-widget .mff-photo .mff-catimg{width:100%;height:100%;object-fit:contain;padding:10px 8px;display:block}#mff-search-widget .mff-photo .mff-catimg.mff-cover{object-fit:cover;object-position:50% 50%;padding:0}#mff-search-widget .mff-brand-name .mff-brand-word{display:block;margin:8px 0 6px;font-size:19px}#mff-search-widget .mff-brand.mff-active .mff-brand-name .mff-brand-word{color:#fff}@media (max-width:480px){#mff-search-widget .mff-brand-logo.mff-photo,#mff-search-widget .mff-navy .mff-brand-logo.mff-photo{flex-basis:92px!important;height:92px!important}#mff-search-widget .mff-brand-name .mff-brand-word{font-size:17px}}</style>
+<!--mff-so--><div class="mff-brand-label">Browse by type</div>
 
   <div class="mff-search-filters mff-navy" id="mff-filters"></div>
 </div>
@@ -118,6 +119,7 @@ var filtersEl = document.getElementById('mff-filters');
 var inputEl = document.getElementById('mff-input');
 var BRAND_LOGOS = {};
 var BRAND_BG = {};
+var CAT_IMG = {'Gates': 'https://malabarfeed.github.io/malabar-widgets/special-order/images/14230341.jpg', 'Hardware Cloth': 'https://malabarfeed.github.io/malabar-widgets/special-order/images/cat-hardware-cloth.jpg'};
 var LOGO_BASE = 'https://img1.wsimg.com/isteam/ip/abdc1752-9b46-4aae-9a5c-918e694df4f1/';
 var brandCounts = {};
 PRODUCTS.forEach(function(p) { var k = p.b || 'Other'; brandCounts[k] = (brandCounts[k] || 0) + 1; var g = mffG(k); brandCounts[g] = (brandCounts[g] || 0) + 1; });
@@ -136,7 +138,9 @@ logoHtml = '<img src="' + LOGO_BASE + encodeURIComponent(BRAND_LOGOS[label]) + '
 } else {
 logoHtml = '<span class="mff-brand-word">' + escapeHtml(label) + '</span>';
 }
+if (CAT_IMG[label]) { logoHtml = '<img class="mff-catimg' + (label === 'Hardware Cloth' ? ' mff-cover' : '') + '" src="' + CAT_IMG[label] + '" alt="' + escapeHtml(label) + '">'; }
 chip.innerHTML = '<div class="mff-brand-logo"' + (BRAND_LOGOS[label] && BRAND_BG[label] ? ' style="background:' + BRAND_BG[label] + ';padding:0;"' : '') + '>' + logoHtml + '</div><div class="mff-brand-name">' + '<span>' + count + (count === 1 ? ' item' : ' items') + '</span></div>';
+if (CAT_IMG[label]) { var lg = chip.querySelector('.mff-brand-logo'); lg.classList.add('mff-photo'); lg.setAttribute('style', 'background:#fff'); var nm = chip.querySelector('.mff-brand-name'); nm.insertAdjacentHTML('afterbegin', '<b class="mff-brand-word">' + escapeHtml(label) + '</b>'); }
 chip.addEventListener('click', function() {
 activeBrand = (curGroup() === label && label !== 'All') ? 'All' : label; allOpen = (label === 'All');
 markChips();
