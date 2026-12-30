@@ -79,6 +79,8 @@
 #mff-search-widget .mff-hero-sub{color:#5E6E7E;margin-bottom:14px}
 #mff-search-widget .mff-hero .mff-search-input{border:2px solid #C9A45C;background:#fff;box-shadow:0 2px 8px rgba(31,58,84,.12)}
 #mff-search-widget .mff-hero .mff-search-input:focus{border-color:#1F3A54;box-shadow:0 0 0 4px rgba(201,164,92,.30)}
+#mff-search-widget .mff-ob{background:#1F3A54;color:#fff;box-shadow:0 2px 8px rgba(31,58,84,.25)}
+#mff-search-widget .mff-ob b{background:#C9A45C;color:#1F3A54}
 </style>
 
   <!--mff-so--><div class="mff-brand-label">Browse by category</div>
@@ -261,11 +263,35 @@ function cFeeC() { return Math.round(cSubC() * FEE_RATE); }
 function cTaxC() { var t = CART.reduce(function(s, i) { return s + (isTaxI(i) ? i.q * Math.round((parseFloat(i.p) || 0) * 100) : 0); }, 0); return Math.floor((t * 7 + 49) / 100); }
 function cTotal() { return (cSubC() + cFeeC() + cTaxC()) / 100; }
 function money(v) { return '$' + v.toFixed(2); }
+var FLT = null;
+function mffFloat(c, bump) {
+try {
+if (!FLT) {
+var D = null;
+try { if (parent !== window && parent.document && parent.document.body) D = parent.document; } catch (e) { D = null; }
+if (!D) D = document;
+var old = D.getElementById('mff-float'); if (old && old.parentNode) old.parentNode.removeChild(old);
+var oc = D.getElementById('mff-float-css'); if (oc && oc.parentNode) oc.parentNode.removeChild(oc);
+var st = D.createElement('style'); st.id = 'mff-float-css';
+st.textContent = '.mff-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2147483000;display:none;align-items:center;gap:10px;margin:0;padding:12px 16px 12px 14px;border:2px solid #C9A45C;border-radius:999px;background:#1F3A54;color:#fff;font:600 15px/1.15 -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 22px rgba(31,58,84,.42),0 2px 6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}.mff-float.mff-float-on{display:inline-flex}.mff-float:hover{background:#2c4b76}.mff-float:focus-visible{outline:3px solid #C9A45C;outline-offset:3px}.mff-float-i{font-size:20px;line-height:1}.mff-float-t b{color:#E3C98A;font-weight:800}.mff-float-n{background:#C9A45C;color:#1F3A54;border-radius:999px;min-width:24px;padding:2px 8px;font-weight:800;text-align:center}.mff-float.mff-float-bump{animation:mffFltB .45s}@keyframes mffFltB{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}@media (max-width:480px){.mff-float{padding:10px 13px 10px 12px;font-size:13.5px;gap:8px}.mff-float-i{font-size:18px}}@media (prefers-reduced-motion:reduce){.mff-float.mff-float-bump{animation:none}}';
+(D.head || D.body).appendChild(st);
+FLT = D.createElement('button'); FLT.type = 'button'; FLT.id = 'mff-float'; FLT.className = 'mff-float'; FLT.setAttribute('aria-label', 'Cart - your order list');
+FLT.innerHTML = '<span class="mff-float-i">&#128722;</span><span class="mff-float-t"><b>Cart</b> &ndash; your order list</span><span class="mff-float-n">0</span>';
+FLT.addEventListener('click', function() { opOpen(); });
+D.body.appendChild(FLT);
+window.addEventListener('pagehide', function() { if (FLT && FLT.parentNode) FLT.parentNode.removeChild(FLT); });
+}
+FLT.querySelector('.mff-float-n').textContent = c;
+FLT.classList.toggle('mff-float-on', c > 0);
+if (bump && c > 0) { FLT.classList.remove('mff-float-bump'); void FLT.offsetWidth; FLT.classList.add('mff-float-bump'); }
+} catch (e) {}
+}
 function opPill(bump) {
 if (!ORDER_ON) return;
 var c = cCount();
 obEl.classList.toggle('mff-show', c > 0);
 document.getElementById('mff-obn').textContent = c;
+mffFloat(c, bump);
 if (bump) { obEl.classList.remove('mff-bump'); void obEl.offsetWidth; obEl.classList.add('mff-bump'); }
 }
 var SP = { truckWeekday: 4, cutoffWeekday: 2, cutoffHour: 9, cutoffMin: 0, skipTrucks: [], tz: 'America/New_York' };
